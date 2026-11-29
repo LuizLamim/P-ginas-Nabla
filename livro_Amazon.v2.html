@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Jurídica — Seleção de Obras</title>
+  <meta name="description" content="Vade Mecum Saraiva Tradicional 42ª Edição e Curso de Direito Constitucional (Manole). Confira preços e disponibilidade na Amazon." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (corpo) + Merriweather (títulos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============ DESIGN SYSTEM ============ */
+    :root {
+      --bg-1: #080E1A;
+      --bg-2: #0D1627;
+      --surface: #111C33;
+      --border-gold: rgba(212, 175, 55, 0.22);
+      --border-neutral: rgba(148, 163, 184, 0.25);
+      --text-main: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --accent: #D4AF37;
+      --btn-green: #16A34A;
+      --btn-green-hover: #15803D;
+      --btn-dark: #1E293B;
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    /* ============ CABEÇALHO ============ */
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .disclosure-top {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      text-align: center;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 8px 14px;
+    }
+
+    h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 900;
+      text-align: center;
+      margin-top: 24px;
+      line-height: 1.3;
+    }
+
+    .subheadline {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .divider {
+      width: 56px;
+      height: 2px;
+      background: var(--accent);
+      margin: 28px auto;
+      border-radius: 2px;
+    }
+
+    /* ============ BLOCOS ============ */
+    .book-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    .book-card.principal { border: 1px solid var(--border-gold); }
+    .book-card.complementar { border: 1px solid var(--border-neutral); }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .badge.principal {
+      color: var(--accent);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .badge.complementar {
+      color: var(--text-soft);
+      border: 1px solid var(--border-neutral);
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    /* Placeholder de capa — substituir por imagem própria/arte licenciada */
+    .cover-placeholder {
+      width: 120px;
+      height: 168px;
+      margin: 0 auto 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      padding: 10px;
+      background: linear-gradient(160deg, #1a2745, #0d1627);
+      border: 1px solid var(--border-neutral);
+    }
+
+    .principal .cover-placeholder { border-color: var(--border-gold); }
+
+    h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .meta strong { color: var(--text-main); font-weight: 600; }
+
+    .isbn {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* ============ BOTÕES ============ */
+    .btn {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      margin: 22px auto 0;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    /* Variante A: verde sólido no principal, contorno dourado no complementar */
+    .variant-a .btn-principal { background: var(--btn-green); color: #FFFFFF; }
+    .variant-a .btn-principal:hover { background: var(--btn-green-hover); }
+    .variant-a .btn-complementar {
+      background: var(--btn-dark);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .variant-a .btn-complementar:hover { background: rgba(212, 175, 55, 0.12); }
+
+    /* Variante B: dourado sólido no principal, verde contornado no complementar */
+    .variant-b .btn-principal { background: var(--accent); color: #080E1A; }
+    .variant-b .btn-principal:hover { background: #C29B2A; }
+    .variant-b .btn-complementar {
+      background: transparent;
+      color: var(--btn-green);
+      border: 1px solid var(--btn-green);
+    }
+    .variant-b .btn-complementar:hover { background: rgba(22, 163, 74, 0.12); }
+
+    .btn-note {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ============ RODAPÉ ============ */
+    footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      opacity: 0.85;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-neutral);
+    }
+
+    footer p + p { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ============ CABEÇALHO + DISCLOSURE ============ -->
+    <header>
+      <p class="kicker">Biblioteca Jurídica · Seleção de Obras</p>
+
+      <!-- Disclosure obrigatório do Programa de Associados da Amazon -->
+      <p class="disclosure-top">Como Associado da Amazon, eu ganho com compras qualificadas.</p>
+
+      <!-- Headline e subheadline são trocadas via JS conforme a variante sorteada -->
+      <h1 id="headline"></h1>
+      <p class="subheadline" id="subheadline"></p>
+
+      <div class="divider"></div>
+    </header>
+
+    <!-- ============ BLOCO 1 — LIVRO PRINCIPAL ============ -->
+    <section class="book-card principal" aria-label="Livro principal: Vade Mecum Saraiva Tradicional 42ª Edição">
+      <span class="badge principal">Obra Principal</span>
+
+      <!--
+        PLACEHOLDER DE CAPA:
+        Substitua este div por imagem própria ou arte licenciada, ex.:
+        <img src="capa-vade-mecum.jpg" alt="Capa do Vade Mecum Saraiva Tradicional 42ª Edição" style="width:120px;display:block;margin:0 auto 20px;border-radius:8px;" />
+        Não utilize a imagem oficial de capa da editora sem autorização.
+      -->
+      <div class="cover-placeholder">Espaço para capa<br />(inserir imagem própria)</div>
+
+      <h2>Vade Mecum Saraiva Tradicional — 42ª Edição</h2>
+
+      <p class="meta"><strong>Editora:</strong> Saraiva Jur</p>
+      <p class="isbn">ISBN-10: 6551772390 · ISBN-13: 9786551772399</p>
+
+      <p class="desc">
+        Obra de consulta legislativa com abas e seções de navegação rápida,
+        reunindo a legislação essencial e textos complementares para consulta
+        no dia a dia do estudo e da prática jurídica.
+      </p>
+
+      <button class="btn btn-principal" data-book="vade-mecum" type="button">
+        Ver Vade Mecum na Amazon
+      </button>
+      <p class="btn-note">Conferir preço e disponibilidade na Amazon</p>
+    </section>
+
+    <!-- ============ BLOCO 2 — COMPLEMENTO / ORDER BUMP ============ -->
+    <section class="book-card complementar" aria-label="Complemento recomendado: Curso de Direito Constitucional">
+      <span class="badge complementar">Complemento Recomendado</span>
+
+      <!--
+        PLACEHOLDER DE CAPA:
+        Substitua por imagem própria ou arte licenciada, sem usar a capa oficial sem autorização.
+      -->
+      <div class="cover-placeholder">Espaço para capa<br />(inserir imagem própria)</div>
+
+      <h2>Curso de Direito Constitucional</h2>
+
+      <p class="meta">
+        <strong>Autores:</strong> Luiz Alberto David Araujo e Vidal Serrano Nunes Júnior<br />
+        <strong>Editora:</strong> Manole
+      </p>
+      <p class="isbn">ISBN-10: 8520474608 · ISBN-13: 9788520474600</p>
+
+      <p class="desc">
+        Obra doutrinária de Direito Constitucional que complementa a consulta
+        legislativa do Vade Mecum, somando fundamentação teórica à leitura dos
+        textos legais.
+      </p>
+
+      <button class="btn btn-complementar" data-book="direito-constitucional" type="button">
+        Ver Curso de Direito Constitucional na Amazon
+      </button>
+      <p class="btn-note">Conferir preço e disponibilidade na Amazon</p>
+    </section>
+
+    <!-- ============ RODAPÉ ============ -->
+    <footer>
+      <p>Como Associado da Amazon, eu ganho com compras qualificadas.</p>
+      <p>Preços e disponibilidade são definidos diretamente na Amazon.</p>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       CONFIGURAÇÃO CENTRAL — LINKS DE AFILIADO DA AMAZON
+       Substitua "SUA-TAG-AQUI" pela sua tag de Associado.
+       Mantenha as URLs limpas, sem parâmetros residuais de anúncios.
+       ============================================================ */
+    const AMAZON_URL_VADE_MECUM = "https://www.amazon.com.br/dp/6551772390?tag=SUA-TAG-AQUI";
+    const AMAZON_URL_DIREITO_CONSTITUCIONAL = "https://www.amazon.com.br/dp/8520474608?tag=SUA-TAG-AQUI";
+
+    /* ============================================================
+       TESTE A/B — DEFINIÇÃO DAS VARIANTES
+       A: Headline Opção 1 + botão verde (principal)
+       B: Headline Opção 2 + botão dourado (principal)
+       ============================================================ */
+    const VARIANTS = {
+      A: {
+        headline: "A base legislativa e a doutrina que sua bancada jurídica exige",
+        subheadline: "Vade Mecum Saraiva Tradicional (42ª Edição) para consulta rápida e o Curso de Direito Constitucional (Manole) para aprofundamento teórico — conferidos diretamente na Amazon."
+      },
+      B: {
+        headline: "Consulta legislativa na palma da mão, doutrina constitucional na estante",
+        subheadline: "Seleção de duas obras essenciais para estudantes, concurseiros e advogados: o Vade Mecum 42ª Edição e o Curso de Direito Constitucional de Araujo e Serrano."
+      }
+    };
+
+    /**
+     * Sorteio da variante com persistência em sessionStorage:
+     * o mesmo visitante sempre vê a mesma variante durante a sessão,
+     * evitando contaminação da amostra no teste.
+     */
+    function assignVariant() {
+      let variant = sessionStorage.getItem("ab_variant");
+      if (!variant) {
+        variant = Math.random() < 0.5 ? "A" : "B";
+        sessionStorage.setItem("ab_variant", variant);
+      }
+      return variant;
+    }
+
+    function applyVariant(variant) {
+      const config = VARIANTS[variant];
+      document.getElementById("headline").textContent = config.headline;
+      document.getElementById("subheadline").textContent = config.subheadline;
+      document.body.classList.add("variant-" + variant.toLowerCase());
+
+      // Rastreamento da variante para análise no GTM / analytics
+      console.log("[A/B] Variante exibida:", variant);
+      if (typeof window.dataLayer !== "undefined") {
+        window.dataLayer.push({ event: "ab_variant_view", ab_variant: variant });
+      }
+    }
+
+    /**
+     * Gancho leve de rastreamento de clique.
+     * Registra variante + livro no console/dataLayer e abre a Amazon
+     * em nova aba de forma segura (noopener noreferrer).
+     */
+    function onAffiliateClick(bookKey, url) {
+      const variant = sessionStorage.getItem("ab_variant") || "desconhecida";
+      console.log("[Afiliado] Clique registrado:", bookKey, "| Variante:", variant, "|", url);
+
+      if (typeof window.dataLayer !== "undefined") {
+        window.dataLayer.push({
+          event: "affiliate_click",
+          book: bookKey,
+          ab_variant: variant,
+          destination: "amazon"
+        });
+      }
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Inicialização do teste A/B
+    applyVariant(assignVariant());
+
+    // Vincula os botões de saída aos links configuráveis
+    document.querySelectorAll("[data-book]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.dataset.book === "vade-mecum") {
+          onAffiliateClick("vade-mecum", AMAZON_URL_VADE_MECUM);
+        } else if (btn.dataset.book === "direito-constitucional") {
+          onAffiliateClick("direito-constitucional", AMAZON_URL_DIREITO_CONSTITUCIONAL);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
