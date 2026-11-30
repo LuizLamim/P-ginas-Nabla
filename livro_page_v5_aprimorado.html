@@ -202,8 +202,25 @@
       outline-offset: 4px;
     }
 
+    @keyframes pulseButton {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
     .hero .button {
       margin-top: 4px;
+      animation: pulseButton 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .hero .button:hover {
+      animation-play-state: paused;
+      transform: scale(1.06) translateY(-2px);
+      background: #d4ad6d;
     }
 
     .section {
@@ -399,6 +416,8 @@
       *,
       *::before,
       *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
     }
