@@ -52,8 +52,8 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--off-white);
       background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.07), transparent),
-        linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-900) 100%);
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(220, 38, 38, 0.12), transparent),
+        linear-gradient(180deg, var(--bg-900) 0%, var(--bg-800) 60%, var(--bg-900) 100%);
       background-attachment: fixed;
       min-height: 100vh;
       display: flex;
@@ -79,12 +79,12 @@
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 999px;
       padding: 7px 16px;
       margin-bottom: 22px;
-      background: rgba(212, 175, 55, 0.06);
+      background: rgba(245, 158, 11, 0.08);
     }
 
     /* ---------- 2. Headline ---------- */
@@ -96,7 +96,7 @@
       margin-bottom: 14px;
     }
 
-    h1 .destaque { color: var(--gold); }
+    h1 .destaque { color: var(--accent); }
 
     /* ---------- 3. Subheadline ---------- */
     .subheadline {
@@ -114,8 +114,8 @@
       margin: 0 auto 28px;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
       background: #000000;
     }
 
@@ -134,7 +134,7 @@
     /* ---------- 5. CTA com delay ---------- */
     .cta-button {
       display: inline-block;
-      background: linear-gradient(180deg, var(--green) 0%, var(--green-hover) 100%);
+      background: linear-gradient(180deg, var(--cta) 0%, var(--cta-hover) 100%);
       color: #FFFFFF;
       font-size: 1.05rem;
       font-weight: 800;
@@ -143,15 +143,15 @@
       text-decoration: none;
       padding: 18px 36px;
       border-radius: 12px;
-      box-shadow: 0 8px 28px rgba(22, 163, 74, 0.45);
+      box-shadow: 0 8px 28px rgba(220, 38, 38, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       cursor: pointer;
     }
 
     .cta-button:hover {
-      background: var(--green-hover);
+      background: var(--cta-hover);
       transform: translateY(-2px);
-      box-shadow: 0 12px 34px rgba(22, 163, 74, 0.55);
+      box-shadow: 0 12px 34px rgba(220, 38, 38, 0.6);
     }
 
     /* Estado oculto inicial — revelado via JS após o delay */
@@ -175,7 +175,7 @@
       margin-top: auto;
       padding: 26px 20px;
       font-size: 0.72rem;
-      color: rgba(203, 213, 225, 0.55);
+      color: rgba(156, 163, 175, 0.5);
       text-align: center;
     }
   </style>
