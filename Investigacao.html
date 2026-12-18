@@ -46,14 +46,26 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html, body { height: 100%; }
+    html, body {
+      min-height: 100%;
+      width: 100%;
+    }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--off-white);
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(220, 38, 38, 0.12), transparent),
-        linear-gradient(180deg, var(--bg-900) 0%, var(--bg-800) 60%, var(--bg-900) 100%);
+      /* ============================================================
+         SLOT DA IMAGEM DE FUNDO (BACKGROUND TELA TODA)
+         Troque 'img/bg-fundo.jpeg' pelo caminho ou URL da sua imagem.
+         ============================================================ */
+      background-color: var(--bg-900);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(220, 38, 38, 0.14), transparent),
+        linear-gradient(180deg, rgba(9, 10, 13, 0.78) 0%, rgba(18, 21, 28, 0.85) 60%, rgba(9, 10, 13, 0.92) 100%),
+        url('img/bg-fundo.jpeg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
       background-attachment: fixed;
       min-height: 100vh;
       display: flex;
@@ -66,7 +78,7 @@
     .container {
       width: 100%;
       max-width: 540px;
-      padding: 24px 20px 40px;
+      padding: 28px 20px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -188,7 +200,7 @@
     <div class="badge">DOSSIÊ CONFIDENCIAL</div>
 
     <!-- 2. Headline -->
-    <h1>Você consegue desvendar um <span class="destaque">Crime Perfeito</span> Crime Perfeito</h1>
+    <h1>Você consegue desvendar um <span class="destaque">Crime Perfeito</span>— antes que o assassino escape?</h1>
 
     <!-- 3. Subheadline -->
     <p class="subheadline">Dê o play e entenda como funcionam os nossos dossiês físicos e digitais para jogar sozinho ou em grupo.</p>
@@ -214,7 +226,7 @@
   </main>
 
   <!-- 6. Rodapé minimalista (sem links) -->
-  <footer>© 2026 Criminais Case Todos os direitos reservados.</footer>
+  <footer>© 2026 Criminais Case. Todos os direitos reservados.</footer>
 
   <script>
     /* ============================================================
